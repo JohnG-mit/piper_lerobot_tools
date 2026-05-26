@@ -41,7 +41,7 @@ class PiperPikaLeaderConfig(TeleoperatorConfig):
     max_gripper_speed_mm_s: float = 0.15
     joint_signs: list[float] = field(default_factory=_six_ones)
     joint_offsets_rad: list[float] = field(default_factory=_six_zeros)
-    feedback_timeout_s: float = 1.0
+    feedback_timeout_s: float = 5.0
     feedback_poll_interval_s: float = 0.005
     prime_piper_feedback_on_connect: bool = True
     piper_prime_request_timeout_s: float = 0.25
@@ -100,12 +100,12 @@ class PiperPikaFollowerConfig(RobotConfig):
     gripper_range_mm: tuple[float, float] = (0.0, 90.0)
 
     max_start_delta_rad: float = 0.35
-    piper_prepare_motion_mode: str = "none"
+    piper_prepare_motion_mode: str = "j"
     piper_prepare_settle_s: float = 0.5
     piper_enable_timeout_s: float = 5.0
     piper_enable_retry_interval_s: float = 0.05
     gripper_enable_settle_s: float = 0.2
-    feedback_timeout_s: float = 1.0
+    feedback_timeout_s: float = 5.0
     feedback_poll_interval_s: float = 0.005
     prime_piper_feedback_on_connect: bool = True
     piper_prime_request_timeout_s: float = 0.25
